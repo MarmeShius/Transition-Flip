@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipping World</title>
+  <style>
+    body {
+    background-image: url("bck.jpg");
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: 400px;
+      height: 500px;
+     perspective: 1000px;  
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 4s;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+      cursor: pointer;
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card-front {
+     background: linear-gradient(135deg, #b16568, #643777);
+      color: white;
+   border: 2px solid black;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .card-back {
+     background: linear-gradient(135deg, #607ed7, #552769);
+      transform: rotateY(180deg);
+      border: 2px solid black;
+      position: fixed ;
+    }
+
+    .card-back h2 {
+      margin-bottom: 20px;
+      color: #0c102a;
+       
+    }
+
+    .card-back input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #9c8d8d;
+      border-radius: 12px;
+    }
+   
+
+    .card-back button {
+      width: 30%;
+      padding: 20px;
+      margin-top: 10px;
+      background: #5d7cea;
+      border: 3px solid black;
+      color: white;
+      font-size: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+     
+    }
+
+    .card-back button:hover {
+      background: #438585;
+      transform: scale(1.1); 
+      transition: 1s;
+     font-size: 16px;
+   box-shadow: 0 0 10px #ad13a2, 
+            0 0 20px #a71d85, 
+            0 0 40px #921a80;
+            border: 3px solid rgb(10, 48, 68);
+
+      border-radius: 12px;
+      color: black;
+       
+      
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-inner">
+    
+      <div class="card-front">
+        <p>Shhhh...... Touch Here !...</p>
+      </div>
+
+  
+      <div class="card-back">
+        <h2>You have Found <br>MARMESHIUS World!</h2>
+        <input type="text" placeholder="One secret you’ve never told anyone">
+        <input type="text" placeholder="One word that makes you blush">
+        <input type="password" placeholder="Enter a Silly Password">
+       
+        <button>Enter</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
